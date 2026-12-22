@@ -15,9 +15,11 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
+import St from 'gi://St';
 
 import {
     Extension,
@@ -34,10 +36,17 @@ const TweaksSystemMenuApplication = GObject.registerClass(
             super({
                 style_class: 'icon-button',
                 can_focus: true,
-                icon_name: appInfo.app_info.get_icon().names[0],
                 visible: !Main.sessionMode.isGreeter,
                 accessible_name: appInfo.get_name(),
             });
+
+            this.set_child(
+                new St.Icon({
+                    gicon: appInfo.app_info.get_icon(),
+                    x_align: Clutter.ActorAlign.CENTER,
+                    y_align: Clutter.ActorAlign.CENTER,
+                })
+            );
 
             this.connect('clicked', () => {
                 Main.overview.hide();
